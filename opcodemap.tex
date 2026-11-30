@@ -1,0 +1,610 @@
+% Needs \usepackage[x11names,table]{xcolor}
+
+\section{Summary}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} trap & \cellcolor{LemonChiffon1} sub xl, mm & \cellcolor{LemonChiffon1} sub xl, (n, sp) & \cellcolor{LemonChiffon1} sub xl, (nn, z) & \cellcolor{LemonChiffon1} sub xl, xh & \cellcolor{LemonChiffon1} sub xl, zl & \cellcolor{LemonChiffon1} sub xl, yl & \cellcolor{LemonChiffon1} sub xl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add xl, mm & \cellcolor{DarkSeaGreen1} add xl, \#i & \cellcolor{DarkSeaGreen1} add xl, (n, sp) & \cellcolor{DarkSeaGreen1} add xl, (nn, z) & \cellcolor{DarkSeaGreen1} add xl, xh & \cellcolor{DarkSeaGreen1} add xl, yl & \cellcolor{DarkSeaGreen1} add xl, zl & \cellcolor{DarkSeaGreen1} add xl, yh \\
+\hline
+2x & \cellcolor{LemonChiffon1} cp xl, mm & \cellcolor{LemonChiffon1} cp xl, \#i & \cellcolor{LemonChiffon1} cp xl, (n, sp) & \cellcolor{LemonChiffon1} cp xl, (nn, z) & \cellcolor{LemonChiffon1} cp xl, xh & \cellcolor{LemonChiffon1} cp xl, zl & \cellcolor{LemonChiffon1} cp xl, yl & \cellcolor{LemonChiffon1} cp xl, yh \\
+\hline
+3x & \cellcolor{Bisque1} subw y, mm & \cellcolor{DarkSeaGreen1} ldw y, sp & \cellcolor{Bisque1} subw y, (n, sp) & \cellcolor{Bisque1} subw y, x & \cellcolor{Bisque1} sbcw y, mm & \cellcolor{Bisque1} ldw ((n,sp)), y & \cellcolor{Bisque1} sbcw y, (n, sp) & \cellcolor{Bisque1} sbcw y, x \\
+\hline
+4x & \cellcolor{Bisque1} sllw y & \cellcolor{DarkSeaGreen1} jrle \#d & \cellcolor{Bisque1} rrcw y & \cellcolor{DarkSeaGreen1} altacc3 & \cellcolor{Bisque1} sllw y, xl & \cellcolor{Bisque1} sraw y & \cellcolor{Bisque1} incnw y & \cellcolor{Bisque1} decw (n, sp) \\
+\hline
+5x & \cellcolor{Bisque1} addw y, \#ii & \cellcolor{DarkSeaGreen1} inc mm & \cellcolor{DarkSeaGreen1} inc xl & \cellcolor{Bisque1} inc (n, y) & \cellcolor{DarkSeaGreen1} dec (n, sp) & \cellcolor{DarkSeaGreen1} dec mm & \cellcolor{DarkSeaGreen1} dec xl & \cellcolor{Bisque1} dec (n, y) \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} push (n, sp) & \cellcolor{DarkSeaGreen1} push mm & \cellcolor{DarkSeaGreen1} push xl & \cellcolor{Bisque1} push (n, y) & \cellcolor{DarkSeaGreen1} jrnc \#d & \cellcolor{DarkSeaGreen1} jrc \#d & \cellcolor{Bisque1} ldw x, (y) & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and xl, mm & \cellcolor{DarkSeaGreen1} xor xl, \#i & \cellcolor{DarkSeaGreen1} and xl, (n, sp) & \cellcolor{DarkSeaGreen1} and xl, (nn, z) & \cellcolor{DarkSeaGreen1} xor xl, xh & \cellcolor{DarkSeaGreen1} and xl, zl & \cellcolor{DarkSeaGreen1} adc xl, yl & \cellcolor{DarkSeaGreen1} and xl, yh \\
+\hline
+8x & \cellcolor{DarkSeaGreen1} pushw (n, sp) & \cellcolor{DarkSeaGreen1} pushw mm & \cellcolor{DarkSeaGreen1} pushw (nn, z) & \cellcolor{DarkSeaGreen1} pushw y & \cellcolor{DarkSeaGreen1} ldw (y), x & \cellcolor{DarkSeaGreen1} ldw z, y & \cellcolor{DarkSeaGreen1} tstw (nn, z) & \cellcolor{DarkSeaGreen1} tstw y \\
+\hline
+9x & \cellcolor{DarkSeaGreen1} tstw (n, sp) & \cellcolor{DarkSeaGreen1} tstw mm & \cellcolor{DarkSeaGreen1} jrslt \#d & \cellcolor{DarkSeaGreen1} jrnz \#d & \cellcolor{DarkSeaGreen1} jrsge \#d & \cellcolor{DarkSeaGreen1} jrz \#d & \cellcolor{DarkSeaGreen1} jrn \#d & \cellcolor{DarkSeaGreen1} jrnn \#d \\
+\hline
+ax & \cellcolor{Bisque1} xch xl, (n, sp) & \cellcolor{Bisque1} xorw y, mm & \cellcolor{DarkSeaGreen1} xch xl, (y) & \cellcolor{Bisque1} xch yl, yh & \cellcolor{DarkSeaGreen1} incw (n, sp) & \cellcolor{DarkSeaGreen1} incw mm & \cellcolor{Bisque1} sbcw (nn, z) & \cellcolor{DarkSeaGreen1} incw y \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw y, mm & \cellcolor{DarkSeaGreen1} ldw y, \#ii & \cellcolor{DarkSeaGreen1} ldw y, (n, sp) & \cellcolor{DarkSeaGreen1} ldw y, (nn, z) & \cellcolor{DarkSeaGreen1} ldw y, (y) & \cellcolor{Bisque1} ldw y, (n, y) & \cellcolor{DarkSeaGreen1} ldw y, x & \cellcolor{DarkSeaGreen1} ldw y, \#d \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld xl, mm & \cellcolor{Bisque1} ld (n, y), xl & \cellcolor{DarkSeaGreen1} ld xl, (n, sp) & \cellcolor{DarkSeaGreen1} ld xl, (nn, z) & \cellcolor{Bisque1} ld xl, (n, y) & \cellcolor{DarkSeaGreen1} ld xl, (y) & \cellcolor{DarkSeaGreen1} ld xl, xh & \cellcolor{DarkSeaGreen1} ld xl, yl \\
+\hline
+dx & \cellcolor{DarkSeaGreen1} srl (n, sp) & \cellcolor{DarkSeaGreen1} srl mm & \cellcolor{DarkSeaGreen1} srl xl & \cellcolor{Bisque1} srl (n, y) & \cellcolor{DarkSeaGreen1} sll (n, sp) & \cellcolor{DarkSeaGreen1} sll mm & \cellcolor{DarkSeaGreen1} sll xl & \cellcolor{Bisque1} sll (n, y) \\
+\hline
+ex & \cellcolor{Bisque1} orw y, mm & \cellcolor{Bisque1} orw y, \#ii & \cellcolor{Bisque1} orw y, (n, sp) & \cellcolor{Bisque1} orw y, x & \cellcolor{Bisque1} xchw y, (n, sp) & \cellcolor{DarkSeaGreen1} xchw x, (y) & \cellcolor{Bisque1} rrcw (n, sp) & \cellcolor{Bisque1} rlcw (n, sp) \\
+\hline
+fx & \cellcolor{DarkSeaGreen1} clrw (n, sp) & \cellcolor{DarkSeaGreen1} clrw mm & \cellcolor{DarkSeaGreen1} clrw (nn, z) & \cellcolor{DarkSeaGreen1} clrw y & \cellcolor{Bisque1} rot xl, \#i & \cellcolor{DarkSeaGreen1} altacc4 & \cellcolor{DarkSeaGreen1} sra xl & \cellcolor{DarkSeaGreen1} da xl \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{LemonChiffon1} sbc xl, mm & \cellcolor{white}  & \cellcolor{LemonChiffon1} sbc xl, (n, sp) & \cellcolor{LemonChiffon1} sbc xl, (nn, z) & \cellcolor{LemonChiffon1} sbc xl, xh & \cellcolor{LemonChiffon1} sbc xl, zl & \cellcolor{LemonChiffon1} sbc xl, yl & \cellcolor{LemonChiffon1} sbc xl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc xl, mm & \cellcolor{DarkSeaGreen1} adc xl, \#i & \cellcolor{DarkSeaGreen1} adc xl, (n, sp) & \cellcolor{DarkSeaGreen1} adc xl, (nn, z) & \cellcolor{DarkSeaGreen1} adc xl, xh & \cellcolor{DarkSeaGreen1} adc xl, zl & \cellcolor{DarkSeaGreen1} and xl, yl & \cellcolor{DarkSeaGreen1} adc xl, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or xl, mm & \cellcolor{DarkSeaGreen1} or xl, \#i & \cellcolor{DarkSeaGreen1} or xl, (n, sp) & \cellcolor{DarkSeaGreen1} or xl, (nn, z) & \cellcolor{DarkSeaGreen1} or xl, xh & \cellcolor{DarkSeaGreen1} or xl, zl & \cellcolor{DarkSeaGreen1} or xl, yl & \cellcolor{DarkSeaGreen1} or xl, yh \\
+\hline
+3x & \cellcolor{Bisque1} addw y, mm & \cellcolor{DarkSeaGreen1} inc (n, sp) & \cellcolor{Bisque1} addw y, (n, sp) & \cellcolor{Bisque1} addw y, x & \cellcolor{Bisque1} adcw y, mm & \cellcolor{Bisque1} adcw y, \#ii & \cellcolor{Bisque1} adcw y, (n, sp) & \cellcolor{Bisque1} adcw y, x \\
+\hline
+4x & \cellcolor{DarkSeaGreen1} jrno \#d & \cellcolor{DarkSeaGreen1} altacc5 & \cellcolor{DarkSeaGreen1} jrsle \#d & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} jp y & \cellcolor{DarkSeaGreen1} jp \#ii & \cellcolor{DarkSeaGreen1} call \#ii & \cellcolor{DarkSeaGreen1} call y \\
+\hline
+5x & \cellcolor{DarkSeaGreen1} rrc (n, sp) & \cellcolor{DarkSeaGreen1} rrc mm & \cellcolor{DarkSeaGreen1} rrc xl & \cellcolor{Bisque1} rrc (n, y) & \cellcolor{DarkSeaGreen1} rlc (n, sp) & \cellcolor{DarkSeaGreen1} rlc mm & \cellcolor{DarkSeaGreen1} rlc xl & \cellcolor{Bisque1} rlc (n, y) \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} thrd xl & \cellcolor{Bisque1} srlw y & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pop xl & \cellcolor{DarkSeaGreen1} ldw y, z & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor xl, mm & \cellcolor{DarkSeaGreen1} and xl, \#i & \cellcolor{DarkSeaGreen1} xor xl, (n, sp) & \cellcolor{DarkSeaGreen1} xor xl, (nn, z) & \cellcolor{DarkSeaGreen1} and xl, xh & \cellcolor{DarkSeaGreen1} xor xl, zl & \cellcolor{DarkSeaGreen1} xor xl, yl & \cellcolor{DarkSeaGreen1} xor xl, yh \\
+\hline
+8x & \cellcolor{Bisque1} ldw (n, y), x & \cellcolor{DarkSeaGreen1} pushw \#ii & \cellcolor{DarkSeaGreen1} addw sp, \#d & \cellcolor{DarkSeaGreen1} addw y, \#d & \cellcolor{Bisque1} ldi (n, y), (z) & \cellcolor{Bisque1} ldwi (n, y), (z) & \cellcolor{Bisque1} sex y, xl & \cellcolor{Bisque1} zex y, xl \\
+\hline
+9x & \cellcolor{Bisque1} mul y & \cellcolor{DarkSeaGreen1} msk (y), xl, \#i & \cellcolor{DarkSeaGreen1} ret & \cellcolor{DarkSeaGreen1} reti & \cellcolor{Bisque1} negw y & \cellcolor{Bisque1} mad x, mm, yl & \cellcolor{Bisque1} mad x, (nn, z), yl & \cellcolor{Bisque1} mad x, (z), yl \\
+\hline
+ax & \cellcolor{Bisque1} adcw (n, sp) & \cellcolor{Bisque1} adcw mm & \cellcolor{Bisque1} adcw (nn, z) & \cellcolor{Bisque1} adcw y & \cellcolor{Bisque1} sbcw (n, sp) & \cellcolor{Bisque1} sbcw mm & \cellcolor{DarkSeaGreen1} incw (nn, z) & \cellcolor{Bisque1} sbcw y \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw (n, sp), y & \cellcolor{DarkSeaGreen1} swapop & \cellcolor{DarkSeaGreen1} ldw (nn, z), y & \cellcolor{DarkSeaGreen1} ldw x, y & \cellcolor{Bisque1} cpw y, \#ii & \cellcolor{DarkSeaGreen1} jr \#d & \cellcolor{DarkSeaGreen1} popw y & \cellcolor{DarkSeaGreen1} xch f, (n, sp) \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld xl, zl & \cellcolor{DarkSeaGreen1} ld xl, yh & \cellcolor{DarkSeaGreen1} ld xl, zh & \cellcolor{DarkSeaGreen1} ld mm, xl & \cellcolor{DarkSeaGreen1} ld (nn, z), xl & \cellcolor{DarkSeaGreen1} ld (n, sp), xl & \cellcolor{DarkSeaGreen1} ld (y), xl & \cellcolor{DarkSeaGreen1} bool xl \\
+\hline
+dx & \cellcolor{DarkSeaGreen1} clr (n, sp) & \cellcolor{DarkSeaGreen1} clr mm & \cellcolor{DarkSeaGreen1} clr xl & \cellcolor{Bisque1} clr (n, y) & \cellcolor{DarkSeaGreen1} tst (n, sp) & \cellcolor{DarkSeaGreen1} tst mm & \cellcolor{DarkSeaGreen1} tst xl & \cellcolor{Bisque1} tst (n, y) \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld xl, \#i & \cellcolor{Bisque1} dnjnz yh, \#d & \cellcolor{DarkSeaGreen1} cax (y), zl, xl & \cellcolor{DarkSeaGreen1} altacc1 & \cellcolor{DarkSeaGreen1} ldw mm, y & \cellcolor{DarkSeaGreen1} altacc2 & \cellcolor{Bisque1} rlcw y \\
+\hline
+fx & \cellcolor{DarkSeaGreen1} caxw (y), z, x & \cellcolor{white}  & \cellcolor{Bisque1} mad x, (n, sp), yl & \cellcolor{Bisque1} boolw y & \cellcolor{DarkSeaGreen1} push \#i & \cellcolor{Bisque1} xorw y, \#ii & \cellcolor{Bisque1} xorw y, (n, sp) & \cellcolor{Bisque1} xorw y, x 
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only. Yellow: f8 and f8l, but swap prefix f8 only.
+\end{adjustbox}
+\section{Main page}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} trap & \cellcolor{DarkSeaGreen1} sub xl, mm & \cellcolor{DarkSeaGreen1} sub xl, (n, sp) & \cellcolor{DarkSeaGreen1} sub xl, (nn, z) & \cellcolor{DarkSeaGreen1} sub xl, xh & \cellcolor{DarkSeaGreen1} sub xl, zl & \cellcolor{DarkSeaGreen1} sub xl, yl & \cellcolor{DarkSeaGreen1} sub xl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add xl, mm & \cellcolor{DarkSeaGreen1} add xl, \#i & \cellcolor{DarkSeaGreen1} add xl, (n, sp) & \cellcolor{DarkSeaGreen1} add xl, (nn, z) & \cellcolor{DarkSeaGreen1} add xl, xh & \cellcolor{DarkSeaGreen1} add xl, yl & \cellcolor{DarkSeaGreen1} add xl, zl & \cellcolor{DarkSeaGreen1} add xl, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} cp xl, mm & \cellcolor{DarkSeaGreen1} cp xl, \#i & \cellcolor{DarkSeaGreen1} cp xl, (n, sp) & \cellcolor{DarkSeaGreen1} cp xl, (nn, z) & \cellcolor{DarkSeaGreen1} cp xl, xh & \cellcolor{DarkSeaGreen1} cp xl, zl & \cellcolor{DarkSeaGreen1} cp xl, yl & \cellcolor{DarkSeaGreen1} cp xl, yh \\
+\hline
+3x & \cellcolor{Bisque1} subw y, mm & \cellcolor{DarkSeaGreen1} ldw y, sp & \cellcolor{Bisque1} subw y, (n, sp) & \cellcolor{Bisque1} subw y, x & \cellcolor{Bisque1} sbcw y, mm & \cellcolor{Bisque1} ldw ((n,sp)), y & \cellcolor{Bisque1} sbcw y, (n, sp) & \cellcolor{Bisque1} sbcw y, x \\
+\hline
+4x & \cellcolor{Bisque1} sllw y & \cellcolor{DarkSeaGreen1} jrle \#d & \cellcolor{Bisque1} rrcw y & \cellcolor{DarkSeaGreen1} altacc3 & \cellcolor{Bisque1} sllw y, xl & \cellcolor{Bisque1} sraw y & \cellcolor{Bisque1} incnw y & \cellcolor{Bisque1} decw (n, sp) \\
+\hline
+5x & \cellcolor{Bisque1} addw y, \#ii & \cellcolor{DarkSeaGreen1} inc mm & \cellcolor{DarkSeaGreen1} inc xl & \cellcolor{Bisque1} inc (n, y) & \cellcolor{DarkSeaGreen1} dec (n, sp) & \cellcolor{DarkSeaGreen1} dec mm & \cellcolor{DarkSeaGreen1} dec xl & \cellcolor{Bisque1} dec (n, y) \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} push (n, sp) & \cellcolor{DarkSeaGreen1} push mm & \cellcolor{DarkSeaGreen1} push xl & \cellcolor{Bisque1} push (n, y) & \cellcolor{DarkSeaGreen1} jrnc \#d & \cellcolor{DarkSeaGreen1} jrc \#d & \cellcolor{Bisque1} ldw x, (y) & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and xl, mm & \cellcolor{DarkSeaGreen1} xor xl, \#i & \cellcolor{DarkSeaGreen1} and xl, (n, sp) & \cellcolor{DarkSeaGreen1} and xl, (nn, z) & \cellcolor{DarkSeaGreen1} xor xl, xh & \cellcolor{DarkSeaGreen1} and xl, zl & \cellcolor{DarkSeaGreen1} adc xl, yl & \cellcolor{DarkSeaGreen1} and xl, yh \\
+\hline
+8x & \cellcolor{DarkSeaGreen1} pushw (n, sp) & \cellcolor{DarkSeaGreen1} pushw mm & \cellcolor{DarkSeaGreen1} pushw (nn, z) & \cellcolor{DarkSeaGreen1} pushw y & \cellcolor{DarkSeaGreen1} ldw (y), x & \cellcolor{DarkSeaGreen1} ldw z, y & \cellcolor{DarkSeaGreen1} tstw (nn, z) & \cellcolor{DarkSeaGreen1} tstw y \\
+\hline
+9x & \cellcolor{DarkSeaGreen1} tstw (n, sp) & \cellcolor{DarkSeaGreen1} tstw mm & \cellcolor{DarkSeaGreen1} jrslt \#d & \cellcolor{DarkSeaGreen1} jrnz \#d & \cellcolor{DarkSeaGreen1} jrsge \#d & \cellcolor{DarkSeaGreen1} jrz \#d & \cellcolor{DarkSeaGreen1} jrn \#d & \cellcolor{DarkSeaGreen1} jrnn \#d \\
+\hline
+ax & \cellcolor{Bisque1} xch xl, (n, sp) & \cellcolor{Bisque1} xorw y, mm & \cellcolor{DarkSeaGreen1} xch xl, (y) & \cellcolor{Bisque1} xch yl, yh & \cellcolor{DarkSeaGreen1} incw (n, sp) & \cellcolor{DarkSeaGreen1} incw mm & \cellcolor{Bisque1} sbcw (nn, z) & \cellcolor{DarkSeaGreen1} incw y \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw y, mm & \cellcolor{DarkSeaGreen1} ldw y, \#ii & \cellcolor{DarkSeaGreen1} ldw y, (n, sp) & \cellcolor{DarkSeaGreen1} ldw y, (nn, z) & \cellcolor{DarkSeaGreen1} ldw y, (y) & \cellcolor{Bisque1} ldw y, (n, y) & \cellcolor{DarkSeaGreen1} ldw y, x & \cellcolor{DarkSeaGreen1} ldw y, \#d \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld xl, mm & \cellcolor{Bisque1} ld (n, y), xl & \cellcolor{DarkSeaGreen1} ld xl, (n, sp) & \cellcolor{DarkSeaGreen1} ld xl, (nn, z) & \cellcolor{Bisque1} ld xl, (n, y) & \cellcolor{DarkSeaGreen1} ld xl, (y) & \cellcolor{DarkSeaGreen1} ld xl, xh & \cellcolor{DarkSeaGreen1} ld xl, yl \\
+\hline
+dx & \cellcolor{DarkSeaGreen1} srl (n, sp) & \cellcolor{DarkSeaGreen1} srl mm & \cellcolor{DarkSeaGreen1} srl xl & \cellcolor{Bisque1} srl (n, y) & \cellcolor{DarkSeaGreen1} sll (n, sp) & \cellcolor{DarkSeaGreen1} sll mm & \cellcolor{DarkSeaGreen1} sll xl & \cellcolor{Bisque1} sll (n, y) \\
+\hline
+ex & \cellcolor{Bisque1} orw y, mm & \cellcolor{Bisque1} orw y, \#ii & \cellcolor{Bisque1} orw y, (n, sp) & \cellcolor{Bisque1} orw y, x & \cellcolor{Bisque1} xchw y, (n, sp) & \cellcolor{DarkSeaGreen1} xchw x, (y) & \cellcolor{Bisque1} rrcw (n, sp) & \cellcolor{Bisque1} rlcw (n, sp) \\
+\hline
+fx & \cellcolor{DarkSeaGreen1} clrw (n, sp) & \cellcolor{DarkSeaGreen1} clrw mm & \cellcolor{DarkSeaGreen1} clrw (nn, z) & \cellcolor{DarkSeaGreen1} clrw y & \cellcolor{Bisque1} rot xl, \#i & \cellcolor{DarkSeaGreen1} altacc4 & \cellcolor{DarkSeaGreen1} sra xl & \cellcolor{DarkSeaGreen1} da xl \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} sbc xl, mm & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc xl, (n, sp) & \cellcolor{DarkSeaGreen1} sbc xl, (nn, z) & \cellcolor{DarkSeaGreen1} sbc xl, xh & \cellcolor{DarkSeaGreen1} sbc xl, zl & \cellcolor{DarkSeaGreen1} sbc xl, yl & \cellcolor{DarkSeaGreen1} sbc xl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc xl, mm & \cellcolor{DarkSeaGreen1} adc xl, \#i & \cellcolor{DarkSeaGreen1} adc xl, (n, sp) & \cellcolor{DarkSeaGreen1} adc xl, (nn, z) & \cellcolor{DarkSeaGreen1} adc xl, xh & \cellcolor{DarkSeaGreen1} adc xl, zl & \cellcolor{DarkSeaGreen1} and xl, yl & \cellcolor{DarkSeaGreen1} adc xl, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or xl, mm & \cellcolor{DarkSeaGreen1} or xl, \#i & \cellcolor{DarkSeaGreen1} or xl, (n, sp) & \cellcolor{DarkSeaGreen1} or xl, (nn, z) & \cellcolor{DarkSeaGreen1} or xl, xh & \cellcolor{DarkSeaGreen1} or xl, zl & \cellcolor{DarkSeaGreen1} or xl, yl & \cellcolor{DarkSeaGreen1} or xl, yh \\
+\hline
+3x & \cellcolor{Bisque1} addw y, mm & \cellcolor{DarkSeaGreen1} inc (n, sp) & \cellcolor{Bisque1} addw y, (n, sp) & \cellcolor{Bisque1} addw y, x & \cellcolor{Bisque1} adcw y, mm & \cellcolor{Bisque1} adcw y, \#ii & \cellcolor{Bisque1} adcw y, (n, sp) & \cellcolor{Bisque1} adcw y, x \\
+\hline
+4x & \cellcolor{DarkSeaGreen1} jrno \#d & \cellcolor{DarkSeaGreen1} altacc5 & \cellcolor{DarkSeaGreen1} jrsle \#d & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} jp y & \cellcolor{DarkSeaGreen1} jp \#ii & \cellcolor{DarkSeaGreen1} call \#ii & \cellcolor{DarkSeaGreen1} call y \\
+\hline
+5x & \cellcolor{DarkSeaGreen1} rrc (n, sp) & \cellcolor{DarkSeaGreen1} rrc mm & \cellcolor{DarkSeaGreen1} rrc xl & \cellcolor{Bisque1} rrc (n, y) & \cellcolor{DarkSeaGreen1} rlc (n, sp) & \cellcolor{DarkSeaGreen1} rlc mm & \cellcolor{DarkSeaGreen1} rlc xl & \cellcolor{Bisque1} rlc (n, y) \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} thrd xl & \cellcolor{Bisque1} srlw y & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pop xl & \cellcolor{DarkSeaGreen1} ldw y, z & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor xl, mm & \cellcolor{DarkSeaGreen1} and xl, \#i & \cellcolor{DarkSeaGreen1} xor xl, (n, sp) & \cellcolor{DarkSeaGreen1} xor xl, (nn, z) & \cellcolor{DarkSeaGreen1} and xl, xh & \cellcolor{DarkSeaGreen1} xor xl, zl & \cellcolor{DarkSeaGreen1} xor xl, yl & \cellcolor{DarkSeaGreen1} xor xl, yh \\
+\hline
+8x & \cellcolor{Bisque1} ldw (n, y), x & \cellcolor{DarkSeaGreen1} pushw \#ii & \cellcolor{DarkSeaGreen1} addw sp, \#d & \cellcolor{DarkSeaGreen1} addw y, \#d & \cellcolor{Bisque1} ldi (n, y), (z) & \cellcolor{Bisque1} ldwi (n, y), (z) & \cellcolor{Bisque1} sex y, xl & \cellcolor{Bisque1} zex y, xl \\
+\hline
+9x & \cellcolor{Bisque1} mul y & \cellcolor{DarkSeaGreen1} msk (y), xl, \#i & \cellcolor{DarkSeaGreen1} ret & \cellcolor{DarkSeaGreen1} reti & \cellcolor{Bisque1} negw y & \cellcolor{Bisque1} mad x, mm, yl & \cellcolor{Bisque1} mad x, (nn, z), yl & \cellcolor{Bisque1} mad x, (z), yl \\
+\hline
+ax & \cellcolor{Bisque1} adcw (n, sp) & \cellcolor{Bisque1} adcw mm & \cellcolor{Bisque1} adcw (nn, z) & \cellcolor{Bisque1} adcw y & \cellcolor{Bisque1} sbcw (n, sp) & \cellcolor{Bisque1} sbcw mm & \cellcolor{DarkSeaGreen1} incw (nn, z) & \cellcolor{Bisque1} sbcw y \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw (n, sp), y & \cellcolor{DarkSeaGreen1} swapop & \cellcolor{DarkSeaGreen1} ldw (nn, z), y & \cellcolor{DarkSeaGreen1} ldw x, y & \cellcolor{Bisque1} cpw y, \#ii & \cellcolor{DarkSeaGreen1} jr \#d & \cellcolor{DarkSeaGreen1} popw y & \cellcolor{DarkSeaGreen1} xch f, (n, sp) \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld xl, zl & \cellcolor{DarkSeaGreen1} ld xl, yh & \cellcolor{DarkSeaGreen1} ld xl, zh & \cellcolor{DarkSeaGreen1} ld mm, xl & \cellcolor{DarkSeaGreen1} ld (nn, z), xl & \cellcolor{DarkSeaGreen1} ld (n, sp), xl & \cellcolor{DarkSeaGreen1} ld (y), xl & \cellcolor{DarkSeaGreen1} bool xl \\
+\hline
+dx & \cellcolor{DarkSeaGreen1} clr (n, sp) & \cellcolor{DarkSeaGreen1} clr mm & \cellcolor{DarkSeaGreen1} clr xl & \cellcolor{Bisque1} clr (n, y) & \cellcolor{DarkSeaGreen1} tst (n, sp) & \cellcolor{DarkSeaGreen1} tst mm & \cellcolor{DarkSeaGreen1} tst xl & \cellcolor{Bisque1} tst (n, y) \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld xl, \#i & \cellcolor{Bisque1} dnjnz yh, \#d & \cellcolor{DarkSeaGreen1} cax (y), zl, xl & \cellcolor{DarkSeaGreen1} altacc1 & \cellcolor{DarkSeaGreen1} ldw mm, y & \cellcolor{DarkSeaGreen1} altacc2 & \cellcolor{Bisque1} rlcw y \\
+\hline
+fx & \cellcolor{DarkSeaGreen1} caxw (y), z, x & \cellcolor{white}  & \cellcolor{Bisque1} mad x, (n, sp), yl & \cellcolor{Bisque1} boolw y & \cellcolor{DarkSeaGreen1} push \#i & \cellcolor{Bisque1} xorw y, \#ii & \cellcolor{Bisque1} xorw y, (n, sp) & \cellcolor{Bisque1} xorw y, x 
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only.
+\end{adjustbox}
+\section{swapop page}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{white}  & \cellcolor{Bisque1} sub mm, xl & \cellcolor{Bisque1} sub (n, sp), xl & \cellcolor{Bisque1} sub (nn, z), xl & \cellcolor{Bisque1} sub xh, xl & \cellcolor{Bisque1} sub zl, xl & \cellcolor{Bisque1} sub yl, xl & \cellcolor{Bisque1} sub yh, xl \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add mm, xl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} add (n, sp), xl & \cellcolor{DarkSeaGreen1} add (nn, z), xl & \cellcolor{DarkSeaGreen1} add xh, xl & \cellcolor{DarkSeaGreen1} add yl, xl & \cellcolor{DarkSeaGreen1} add zl, xl & \cellcolor{DarkSeaGreen1} add yh, xl \\
+\hline
+2x & \cellcolor{Bisque1} cp mm, xl & \cellcolor{Bisque1} cp \#i, xl & \cellcolor{Bisque1} cp (n, sp), xl & \cellcolor{Bisque1} cp (nn, z), xl & \cellcolor{Bisque1} cp xh, xl & \cellcolor{Bisque1} cp zl, xl & \cellcolor{Bisque1} cp yl, xl & \cellcolor{Bisque1} cp yh, xl \\
+\hline
+3x & \cellcolor{Bisque1} subw mm, y & \cellcolor{DarkSeaGreen1} ldw sp, y & \cellcolor{Bisque1} subw (n, sp), y & \cellcolor{Bisque1} subw x, y & \cellcolor{Bisque1} sbcw mm, y & \cellcolor{white}  & \cellcolor{Bisque1} sbcw (n, sp), y & \cellcolor{Bisque1} sbcw x, y \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} jrgt \#d & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and mm, xl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} and (n, sp), xl & \cellcolor{DarkSeaGreen1} and (nn, z), xl & \cellcolor{DarkSeaGreen1} xor xh, xl & \cellcolor{DarkSeaGreen1} and zl, xl & \cellcolor{DarkSeaGreen1} adc yl, xl & \cellcolor{DarkSeaGreen1} and yh, xl \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{white}  & \cellcolor{Bisque1} xorw mm, y & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld xh, xl & \cellcolor{DarkSeaGreen1} ld yl, xl \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{Bisque1} orw mm, y & \cellcolor{white}  & \cellcolor{Bisque1} orw (n, sp), y & \cellcolor{Bisque1} orw x, y & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{Bisque1} sbc mm, xl & \cellcolor{white}  & \cellcolor{Bisque1} sbc (n, sp), xl & \cellcolor{Bisque1} sbc (nn, z), xl & \cellcolor{Bisque1} sbc xh, xl & \cellcolor{Bisque1} sbc zl, xl & \cellcolor{Bisque1} sbc yl, xl & \cellcolor{Bisque1} sbc yh, xl \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc mm, xl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} adc (n, sp), xl & \cellcolor{DarkSeaGreen1} adc (nn, z), xl & \cellcolor{DarkSeaGreen1} adc xh, xl & \cellcolor{DarkSeaGreen1} adc zl, xl & \cellcolor{DarkSeaGreen1} and yl, xl & \cellcolor{DarkSeaGreen1} adc yh, xl \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or mm, xl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} or (n, sp), xl & \cellcolor{DarkSeaGreen1} or (nn, z), xl & \cellcolor{DarkSeaGreen1} or xh, xl & \cellcolor{DarkSeaGreen1} or zl, xl & \cellcolor{DarkSeaGreen1} or yl, xl & \cellcolor{DarkSeaGreen1} or yh, xl \\
+\hline
+3x & \cellcolor{Bisque1} addw mm, y & \cellcolor{white}  & \cellcolor{Bisque1} addw (n, sp), y & \cellcolor{Bisque1} addw x, y & \cellcolor{Bisque1} adcw mm, y & \cellcolor{white}  & \cellcolor{Bisque1} adcw (n, sp), y & \cellcolor{Bisque1} adcw x, y \\
+\hline
+4x & \cellcolor{DarkSeaGreen1} jro \#d & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} jrsgt \#d & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor mm, xl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xor (n, sp), xl & \cellcolor{DarkSeaGreen1} xor (nn, z), xl & \cellcolor{DarkSeaGreen1} and xh, xl & \cellcolor{DarkSeaGreen1} xor zl, xl & \cellcolor{DarkSeaGreen1} xor yl, xl & \cellcolor{DarkSeaGreen1} xor yh, xl \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} cpw \#ii, y & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld zl, xl & \cellcolor{DarkSeaGreen1} ld yh, xl & \cellcolor{DarkSeaGreen1} ld zh, xl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} xorw (n, sp), y & \cellcolor{Bisque1} xorw x, y 
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only.
+\end{adjustbox}
+\section{altacc1 page}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub xh, mm & \cellcolor{DarkSeaGreen1} sub xh, (n, sp) & \cellcolor{DarkSeaGreen1} sub xh, (nn, z) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub xh, zl & \cellcolor{DarkSeaGreen1} sub xh, yl & \cellcolor{DarkSeaGreen1} sub xh, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add xh, mm & \cellcolor{DarkSeaGreen1} add xh, \#i & \cellcolor{DarkSeaGreen1} add xh, (n, sp) & \cellcolor{DarkSeaGreen1} add xh, (nn, z) & \cellcolor{DarkSeaGreen1} add xh, xh & \cellcolor{DarkSeaGreen1} add xh, yl & \cellcolor{DarkSeaGreen1} add xh, zl & \cellcolor{DarkSeaGreen1} add xh, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} cp xh, mm & \cellcolor{DarkSeaGreen1} cp xh, \#i & \cellcolor{DarkSeaGreen1} cp xh, (n, sp) & \cellcolor{DarkSeaGreen1} cp xh, (nn, z) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} cp xh, zl & \cellcolor{DarkSeaGreen1} cp xh, yl & \cellcolor{DarkSeaGreen1} cp xh, yh \\
+\hline
+3x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sllw y, xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} inc xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} dec xh & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} push xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and xh, mm & \cellcolor{DarkSeaGreen1} xor xh, \#i & \cellcolor{DarkSeaGreen1} and xh, (n, sp) & \cellcolor{DarkSeaGreen1} and xh, (nn, z) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} and xh, zl & \cellcolor{DarkSeaGreen1} adc xh, yl & \cellcolor{DarkSeaGreen1} and xh, yh \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{Bisque1} xch xh, (n, sp) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xch xh, (y) & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld xh, mm & \cellcolor{Bisque1} ld (n, y), xh & \cellcolor{DarkSeaGreen1} ld xh, (n, sp) & \cellcolor{DarkSeaGreen1} ld xh, (nn, z) & \cellcolor{Bisque1} ld xh, (n, y) & \cellcolor{DarkSeaGreen1} ld xh, (y) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld xh, yl \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} srl xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sll xh & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} rot xh, \#i & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sra xh & \cellcolor{DarkSeaGreen1} da xh \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} sbc xh, mm & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc xh, (n, sp) & \cellcolor{DarkSeaGreen1} sbc xh, (nn, z) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc xh, zl & \cellcolor{DarkSeaGreen1} sbc xh, yl & \cellcolor{DarkSeaGreen1} sbc xh, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc xh, mm & \cellcolor{DarkSeaGreen1} adc xh, \#i & \cellcolor{DarkSeaGreen1} adc xh, (n, sp) & \cellcolor{DarkSeaGreen1} adc xh, (nn, z) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} adc xh, zl & \cellcolor{DarkSeaGreen1} and xh, yl & \cellcolor{DarkSeaGreen1} adc xh, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or xh, mm & \cellcolor{DarkSeaGreen1} or xh, \#i & \cellcolor{DarkSeaGreen1} or xh, (n, sp) & \cellcolor{DarkSeaGreen1} or xh, (nn, z) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} or xh, zl & \cellcolor{DarkSeaGreen1} or xh, yl & \cellcolor{DarkSeaGreen1} or xh, yh \\
+\hline
+3x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rrc xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rlc xh & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} thrd xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pop xh & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor xh, mm & \cellcolor{DarkSeaGreen1} and xh, \#i & \cellcolor{DarkSeaGreen1} xor xh, (n, sp) & \cellcolor{DarkSeaGreen1} xor xh, (nn, z) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xor xh, zl & \cellcolor{DarkSeaGreen1} xor xh, yl & \cellcolor{DarkSeaGreen1} xor xh, yh \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sex y, xh & \cellcolor{Bisque1} zex y, xh \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} msk (y), xh, \#i & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld xh, zl & \cellcolor{DarkSeaGreen1} ld xh, yh & \cellcolor{DarkSeaGreen1} ld xh, zh & \cellcolor{DarkSeaGreen1} ld mm, xh & \cellcolor{DarkSeaGreen1} ld (nn, z), xh & \cellcolor{DarkSeaGreen1} ld (n, sp), xh & \cellcolor{DarkSeaGreen1} ld (y), xh & \cellcolor{DarkSeaGreen1} bool xh \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} clr xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} tst xh & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld xh, \#i & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} cax (y), zl, xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only.
+\end{adjustbox}
+\section{altacc2 page}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub yl, mm & \cellcolor{DarkSeaGreen1} sub yl, (n, sp) & \cellcolor{DarkSeaGreen1} sub yl, (nn, z) & \cellcolor{DarkSeaGreen1} sub yl, xh & \cellcolor{DarkSeaGreen1} sub yl, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub yl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add yl, mm & \cellcolor{DarkSeaGreen1} add yl, \#i & \cellcolor{DarkSeaGreen1} add yl, (n, sp) & \cellcolor{DarkSeaGreen1} add yl, (nn, z) & \cellcolor{DarkSeaGreen1} add yl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} add yl, zl & \cellcolor{DarkSeaGreen1} add yl, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} cp yl, mm & \cellcolor{DarkSeaGreen1} cp yl, \#i & \cellcolor{DarkSeaGreen1} cp yl, (n, sp) & \cellcolor{DarkSeaGreen1} cp yl, (nn, z) & \cellcolor{DarkSeaGreen1} cp yl, xh & \cellcolor{DarkSeaGreen1} cp yl, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} cp yl, yh \\
+\hline
+3x & \cellcolor{Bisque1} subw z, mm & \cellcolor{DarkSeaGreen1} ldw z, sp & \cellcolor{Bisque1} subw z, (n, sp) & \cellcolor{Bisque1} subw z, y & \cellcolor{Bisque1} sbcw z, mm & \cellcolor{Bisque1} ldw ((n,sp)), z & \cellcolor{Bisque1} sbcw z, (n, sp) & \cellcolor{Bisque1} sbcw z, y \\
+\hline
+4x & \cellcolor{Bisque1} sllw z & \cellcolor{white}  & \cellcolor{Bisque1} rrcw z & \cellcolor{white}  & \cellcolor{Bisque1} sllw z, yl & \cellcolor{Bisque1} sraw z & \cellcolor{Bisque1} incnw z & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{Bisque1} addw z, \#ii & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} inc yl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} dec yl & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} push yl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} ldw y, (z) & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and yl, mm & \cellcolor{DarkSeaGreen1} xor yl, \#i & \cellcolor{DarkSeaGreen1} and yl, (n, sp) & \cellcolor{DarkSeaGreen1} and yl, (nn, z) & \cellcolor{DarkSeaGreen1} xor yl, xh & \cellcolor{DarkSeaGreen1} and yl, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} and yl, yh \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pushw z & \cellcolor{DarkSeaGreen1} ldw (z), y & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} tstw z \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{Bisque1} xch yl, (n, sp) & \cellcolor{Bisque1} xorw z, mm & \cellcolor{DarkSeaGreen1} xch yl, (z) & \cellcolor{Bisque1} xch zl, zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} incw z \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw z, mm & \cellcolor{DarkSeaGreen1} ldw z, \#ii & \cellcolor{DarkSeaGreen1} ldw z, (n, sp) & \cellcolor{DarkSeaGreen1} ldw z, (nn, z) & \cellcolor{DarkSeaGreen1} ldw z, (z) & \cellcolor{Bisque1} ldw z, (n, y) & \cellcolor{DarkSeaGreen1} ldw z, x & \cellcolor{DarkSeaGreen1} ldw z, \#d \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld yl, mm & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld yl, (n, sp) & \cellcolor{DarkSeaGreen1} ld yl, (nn, z) & \cellcolor{Bisque1} ld yl, (n, y) & \cellcolor{DarkSeaGreen1} ld yl, (z) & \cellcolor{DarkSeaGreen1} ld yl, xh & \cellcolor{white}  \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} srl yl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sll yl & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{Bisque1} orw z, mm & \cellcolor{Bisque1} orw z, \#ii & \cellcolor{Bisque1} orw z, (n, sp) & \cellcolor{Bisque1} orw z, x & \cellcolor{Bisque1} xchw z, (n, sp) & \cellcolor{DarkSeaGreen1} xchw y, (z) & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} clrw z & \cellcolor{Bisque1} rot yl, \#i & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sra yl & \cellcolor{DarkSeaGreen1} da yl \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} sbc yl, mm & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc yl, (n, sp) & \cellcolor{DarkSeaGreen1} sbc yl, (nn, z) & \cellcolor{DarkSeaGreen1} sbc yl, xh & \cellcolor{DarkSeaGreen1} sbc yl, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc yl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc yl, mm & \cellcolor{DarkSeaGreen1} adc yl, \#i & \cellcolor{DarkSeaGreen1} adc yl, (n, sp) & \cellcolor{DarkSeaGreen1} adc yl, (nn, z) & \cellcolor{DarkSeaGreen1} adc yl, xh & \cellcolor{DarkSeaGreen1} adc yl, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} adc yl, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or yl, mm & \cellcolor{DarkSeaGreen1} or yl, \#i & \cellcolor{DarkSeaGreen1} or yl, (n, sp) & \cellcolor{DarkSeaGreen1} or yl, (nn, z) & \cellcolor{DarkSeaGreen1} or yl, xh & \cellcolor{DarkSeaGreen1} or yl, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} or yl, yh \\
+\hline
+3x & \cellcolor{Bisque1} addw z, mm & \cellcolor{white}  & \cellcolor{Bisque1} addw z, (n, sp) & \cellcolor{Bisque1} addw z, y & \cellcolor{Bisque1} adcw z, mm & \cellcolor{Bisque1} adcw z, \#ii & \cellcolor{Bisque1} adcw z, (n, sp) & \cellcolor{Bisque1} adcw z, y \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} jp z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} call z \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rrc yl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rlc yl & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} thrd yl & \cellcolor{Bisque1} srlw z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pop yl & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor yl, mm & \cellcolor{DarkSeaGreen1} and yl, \#i & \cellcolor{DarkSeaGreen1} xor yl, (n, sp) & \cellcolor{DarkSeaGreen1} xor yl, (nn, z) & \cellcolor{DarkSeaGreen1} and yl, xh & \cellcolor{DarkSeaGreen1} xor yl, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xor yl, yh \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} addw z, \#d & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sex z, yl & \cellcolor{Bisque1} zex z, yl \\
+\hline
+9x & \cellcolor{Bisque1} mul z & \cellcolor{DarkSeaGreen1} msk (z), yl, \#i & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} negw z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} adcw z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sbcw z \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw (n, sp), z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ldw x, z? & \cellcolor{Bisque1} cpw z, \#ii & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} popw z & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld yl, zl & \cellcolor{DarkSeaGreen1} ld yl, yh & \cellcolor{DarkSeaGreen1} ld yl, zh & \cellcolor{DarkSeaGreen1} ld mm, yl & \cellcolor{DarkSeaGreen1} ld (nn, z), yl & \cellcolor{DarkSeaGreen1} ld (n, sp), yl & \cellcolor{DarkSeaGreen1} ld (z), yl & \cellcolor{DarkSeaGreen1} bool yl \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} clr yl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} tst yl & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld yl, \#i & \cellcolor{Bisque1} dnjnz zh, \#d & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ldw mm, z & \cellcolor{white}  & \cellcolor{Bisque1} rlcw z \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} boolw z & \cellcolor{white}  & \cellcolor{Bisque1} xorw z, \#ii & \cellcolor{Bisque1} xorw z, (n, sp) & \cellcolor{Bisque1} xorw z, y 
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only.
+\end{adjustbox}
+\section{altacc3 page}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub zl, mm & \cellcolor{DarkSeaGreen1} sub zl, (n, sp) & \cellcolor{DarkSeaGreen1} sub zl, (nn, z) & \cellcolor{DarkSeaGreen1} sub zl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub zl, yl & \cellcolor{DarkSeaGreen1} sub zl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add zl, mm & \cellcolor{DarkSeaGreen1} add zl, \#i & \cellcolor{DarkSeaGreen1} add zl, (n, sp) & \cellcolor{DarkSeaGreen1} add zl, (nn, z) & \cellcolor{DarkSeaGreen1} add zl, xh & \cellcolor{DarkSeaGreen1} add zl, yl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} add zl, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} cp zl, mm & \cellcolor{DarkSeaGreen1} cp zl, \#i & \cellcolor{DarkSeaGreen1} cp zl, (n, sp) & \cellcolor{DarkSeaGreen1} cp zl, (nn, z) & \cellcolor{DarkSeaGreen1} cp zl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} cp zl, yl & \cellcolor{DarkSeaGreen1} cp zl, yh \\
+\hline
+3x & \cellcolor{Bisque1} subw x, mm & \cellcolor{DarkSeaGreen1} ldw x, sp & \cellcolor{Bisque1} subw x, (n, sp) & \cellcolor{Bisque1} subw x, z & \cellcolor{Bisque1} sbcw x, mm & \cellcolor{Bisque1} ldw ((n,sp)), x & \cellcolor{Bisque1} sbcw x, (n, sp) & \cellcolor{Bisque1} sbcw x, z \\
+\hline
+4x & \cellcolor{Bisque1} sllw x & \cellcolor{white}  & \cellcolor{Bisque1} rrcw x & \cellcolor{white}  & \cellcolor{Bisque1} sllw x, zl & \cellcolor{Bisque1} sraw x & \cellcolor{Bisque1} incnw x & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{Bisque1} addw x, \#ii & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} inc zl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} dec zl & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} push zl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} ldw z, (x) & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and zl, mm & \cellcolor{DarkSeaGreen1} xor zl, \#i & \cellcolor{DarkSeaGreen1} and zl, (n, sp) & \cellcolor{DarkSeaGreen1} and zl, (nn, z) & \cellcolor{DarkSeaGreen1} xor zl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} adc zl, yl & \cellcolor{DarkSeaGreen1} and zl, yh \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pushw x & \cellcolor{DarkSeaGreen1} ldw (x), z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} tstw x \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{Bisque1} xch zl, (n, sp) & \cellcolor{Bisque1} xorw x, mm & \cellcolor{DarkSeaGreen1} xch zl, (y) & \cellcolor{Bisque1} xch xl, xh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} incw z \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw x, mm & \cellcolor{DarkSeaGreen1} ldw x, \#ii & \cellcolor{DarkSeaGreen1} ldw x, (n, sp) & \cellcolor{DarkSeaGreen1} ldw x, (nn, z) & \cellcolor{DarkSeaGreen1} ldw x, (x) & \cellcolor{Bisque1} ldw x, (n, y) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ldw x, \#d \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld zl, mm & \cellcolor{Bisque1} ld (n, y), zl & \cellcolor{DarkSeaGreen1} ld zl, (n, sp) & \cellcolor{DarkSeaGreen1} ld zl, (nn, z) & \cellcolor{Bisque1} ld zl, (n, y) & \cellcolor{DarkSeaGreen1} ld zl, (x) & \cellcolor{DarkSeaGreen1} ld zl, xh & \cellcolor{white}  \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} srl zl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sll zl & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{Bisque1} orw x, mm & \cellcolor{Bisque1} orw x, \#ii & \cellcolor{Bisque1} orw x, (n, sp) & \cellcolor{Bisque1} orw x, x & \cellcolor{Bisque1} xchw x, (n, sp) & \cellcolor{DarkSeaGreen1} xchw z, (x) & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} clrw x & \cellcolor{Bisque1} rot zl, \#i & \cellcolor{DarkSeaGreen1} altacc4 & \cellcolor{DarkSeaGreen1} sra zl & \cellcolor{DarkSeaGreen1} da zl \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} sbc zl, mm & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc zl, (n, sp) & \cellcolor{DarkSeaGreen1} sbc zl, (nn, z) & \cellcolor{DarkSeaGreen1} sbc zl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc zl, yl & \cellcolor{DarkSeaGreen1} sbc zl, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc zl, mm & \cellcolor{DarkSeaGreen1} adc zl, \#i & \cellcolor{DarkSeaGreen1} adc zl, (n, sp) & \cellcolor{DarkSeaGreen1} adc zl, (nn, z) & \cellcolor{DarkSeaGreen1} adc zl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} and zl, yl & \cellcolor{DarkSeaGreen1} adc zl, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or zl, mm & \cellcolor{DarkSeaGreen1} or zl, \#i & \cellcolor{DarkSeaGreen1} or zl, (n, sp) & \cellcolor{DarkSeaGreen1} or zl, (nn, z) & \cellcolor{DarkSeaGreen1} or zl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} or zl, yl & \cellcolor{DarkSeaGreen1} or zl, yh \\
+\hline
+3x & \cellcolor{Bisque1} addw x, mm & \cellcolor{white}  & \cellcolor{Bisque1} addw x, (n, sp) & \cellcolor{Bisque1} addw x, z & \cellcolor{Bisque1} adcw x, mm & \cellcolor{Bisque1} adcw x, \#ii & \cellcolor{Bisque1} adcw x, (n, sp) & \cellcolor{Bisque1} adcw x, z \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} jp x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} call x \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rrc zl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rlc zl & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} thrd zl & \cellcolor{Bisque1} srlw x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pop zl & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor zl, mm & \cellcolor{DarkSeaGreen1} and zl, \#i & \cellcolor{DarkSeaGreen1} xor zl, (n, sp) & \cellcolor{DarkSeaGreen1} xor zl, (nn, z) & \cellcolor{DarkSeaGreen1} and zl, xh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xor zl, yl & \cellcolor{DarkSeaGreen1} xor zl, yh \\
+\hline
+8x & \cellcolor{Bisque1} ldw (n, y), z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} addw x, \#d & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sex x, zl & \cellcolor{Bisque1} zex x, zl \\
+\hline
+9x & \cellcolor{Bisque1} mul x & \cellcolor{DarkSeaGreen1} msk (x), zl, \#i & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} negw x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sbcw z \\
+\hline
+bx & \cellcolor{DarkSeaGreen1} ldw (n, sp), x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ldw (nn, z), x & \cellcolor{white}  & \cellcolor{Bisque1} cpw x, \#ii & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} popw x & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld zl, zl & \cellcolor{DarkSeaGreen1} ld zl, yh & \cellcolor{DarkSeaGreen1} ld zl, zh & \cellcolor{DarkSeaGreen1} ld mm, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld (n, sp), zl & \cellcolor{DarkSeaGreen1} ld (x), zl & \cellcolor{DarkSeaGreen1} bool zl \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} clr zl & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} tst zl & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld zl, \#i & \cellcolor{Bisque1} dnjnz xh, \#d & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ldw mm, x & \cellcolor{white}  & \cellcolor{Bisque1} rlcw x \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} boolw x & \cellcolor{white}  & \cellcolor{Bisque1} xorw x, \#ii & \cellcolor{Bisque1} xorw x, (n, sp) & \cellcolor{Bisque1} xorw x, z 
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only.
+\end{adjustbox}
+\section{altacc4 page}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub yh, mm & \cellcolor{DarkSeaGreen1} sub yh, (n, sp) & \cellcolor{DarkSeaGreen1} sub yh, (nn, z) & \cellcolor{DarkSeaGreen1} sub yh, xh & \cellcolor{DarkSeaGreen1} sub yh, zl & \cellcolor{DarkSeaGreen1} sub yh, yl & \cellcolor{white}  \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add yh, mm & \cellcolor{DarkSeaGreen1} add yh, \#i & \cellcolor{DarkSeaGreen1} add yh, (n, sp) & \cellcolor{DarkSeaGreen1} add yh, (nn, z) & \cellcolor{DarkSeaGreen1} add yh, xh & \cellcolor{DarkSeaGreen1} add yh, yl & \cellcolor{DarkSeaGreen1} add yh, zl & \cellcolor{white}  \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} cp yh, mm & \cellcolor{DarkSeaGreen1} cp yh, \#i & \cellcolor{DarkSeaGreen1} cp yh, (n, sp) & \cellcolor{DarkSeaGreen1} cp yh, (nn, z) & \cellcolor{DarkSeaGreen1} cp yh, xh & \cellcolor{DarkSeaGreen1} cp yh, zl & \cellcolor{DarkSeaGreen1} cp yh, yl & \cellcolor{white}  \\
+\hline
+3x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sllw z, yh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} inc yh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} dec yh & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} push yh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and yh, mm & \cellcolor{DarkSeaGreen1} xor yh, \#i & \cellcolor{DarkSeaGreen1} and yh, (n, sp) & \cellcolor{DarkSeaGreen1} and yh, (nn, z) & \cellcolor{DarkSeaGreen1} xor yh, xh & \cellcolor{DarkSeaGreen1} and yh, zl & \cellcolor{DarkSeaGreen1} adc yh, yl & \cellcolor{white}  \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{Bisque1} xch yh, (n, sp) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xch yh, (z) & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld yh, mm & \cellcolor{Bisque1} ld (n, y), yh & \cellcolor{DarkSeaGreen1} ld yh, (n, sp) & \cellcolor{DarkSeaGreen1} ld yh, (nn, z) & \cellcolor{Bisque1} ld yh, (n, y) & \cellcolor{DarkSeaGreen1} ld yh, (y) & \cellcolor{DarkSeaGreen1} ld yh, xh & \cellcolor{DarkSeaGreen1} ld yh, yl \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} srl yh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sll yh & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} rot yh, \#i & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sra yh & \cellcolor{DarkSeaGreen1} da yh \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} sbc yh, mm & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc yh, (n, sp) & \cellcolor{DarkSeaGreen1} sbc yh, (nn, z) & \cellcolor{DarkSeaGreen1} sbc yh, xh & \cellcolor{DarkSeaGreen1} sbc yh, zl & \cellcolor{DarkSeaGreen1} sbc yh, yl & \cellcolor{white}  \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc yh, mm & \cellcolor{DarkSeaGreen1} adc yh, \#i & \cellcolor{DarkSeaGreen1} adc yh, (n, sp) & \cellcolor{DarkSeaGreen1} adc yh, (nn, z) & \cellcolor{DarkSeaGreen1} adc yh, xh & \cellcolor{DarkSeaGreen1} adc yh, zl & \cellcolor{DarkSeaGreen1} and yh, yl & \cellcolor{white}  \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or yh, mm & \cellcolor{DarkSeaGreen1} or yh, \#i & \cellcolor{DarkSeaGreen1} or yh, (n, sp) & \cellcolor{DarkSeaGreen1} or yh, (nn, z) & \cellcolor{DarkSeaGreen1} or yh, xh & \cellcolor{DarkSeaGreen1} or yh, zl & \cellcolor{DarkSeaGreen1} or yh, yl & \cellcolor{white}  \\
+\hline
+3x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rrc yh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rlc yh & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} thrd yh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pop yh & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor yh, mm & \cellcolor{DarkSeaGreen1} and yh, \#i & \cellcolor{DarkSeaGreen1} xor yh, (n, sp) & \cellcolor{DarkSeaGreen1} xor yh, (nn, z) & \cellcolor{DarkSeaGreen1} and yh, xh & \cellcolor{DarkSeaGreen1} xor yh, zl & \cellcolor{DarkSeaGreen1} xor yh, yl & \cellcolor{white}  \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sex z, yh & \cellcolor{Bisque1} zex z, yh \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} msk (z), yh, \#i & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld yh, zl & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld yh, zh & \cellcolor{DarkSeaGreen1} ld mm, yh & \cellcolor{DarkSeaGreen1} ld (nn, z), yh & \cellcolor{DarkSeaGreen1} ld (n, sp), yh & \cellcolor{DarkSeaGreen1} ld (y), yh & \cellcolor{DarkSeaGreen1} bool yh \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} clr yh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} tst yh & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld yh, \#i & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only.
+\end{adjustbox}
+\section{altacc5 page}
+\begin{adjustbox}{minipage=\textwidth,width=0.65\textwidth}
+\centering
+\begin{tabular}{l||c|c|c|c|c|c|c|c}
+ &x0 & x1 & x2 & x3 & x4 & x5 & x6 & x7 \\
+\hline\hline
+0x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sub zh, mm & \cellcolor{DarkSeaGreen1} sub zh, (n, sp) & \cellcolor{DarkSeaGreen1} sub zh, (nn, z) & \cellcolor{DarkSeaGreen1} sub zh, xh & \cellcolor{DarkSeaGreen1} sub zh, zl & \cellcolor{DarkSeaGreen1} sub zh, yl & \cellcolor{DarkSeaGreen1} sub zh, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} add zh, mm & \cellcolor{DarkSeaGreen1} add zh, \#i & \cellcolor{DarkSeaGreen1} add zh, (n, sp) & \cellcolor{DarkSeaGreen1} add zh, (nn, z) & \cellcolor{DarkSeaGreen1} add zh, xh & \cellcolor{DarkSeaGreen1} add zh, yl & \cellcolor{DarkSeaGreen1} add zh, zl & \cellcolor{DarkSeaGreen1} add zh, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} cp zh, mm & \cellcolor{DarkSeaGreen1} cp zh, \#i & \cellcolor{DarkSeaGreen1} cp zh, (n, sp) & \cellcolor{DarkSeaGreen1} cp zh, (nn, z) & \cellcolor{DarkSeaGreen1} cp zh, xh & \cellcolor{DarkSeaGreen1} cp zh, zl & \cellcolor{DarkSeaGreen1} cp zh, yl & \cellcolor{DarkSeaGreen1} cp zh, yh \\
+\hline
+3x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} subw y, z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sbcw y, z \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sllw y, zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} inc zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} dec zh & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} push zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} ldw z, (y) & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} and zh, mm & \cellcolor{DarkSeaGreen1} xor zh, \#i & \cellcolor{DarkSeaGreen1} and zh, (n, sp) & \cellcolor{DarkSeaGreen1} and zh, (nn, z) & \cellcolor{DarkSeaGreen1} xor zh, xh & \cellcolor{DarkSeaGreen1} and zh, zl & \cellcolor{DarkSeaGreen1} adc zh, yl & \cellcolor{DarkSeaGreen1} and zh, yh \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ldw (y), z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{Bisque1} xch zh, (n, sp) & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xch zh, (y) & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld zh, mm & \cellcolor{Bisque1} ld (n, y), zh & \cellcolor{DarkSeaGreen1} ld zh, (n, sp) & \cellcolor{DarkSeaGreen1} ld zh, (nn, z) & \cellcolor{Bisque1} ld zh, (n, y) & \cellcolor{DarkSeaGreen1} ld zh, (y) & \cellcolor{DarkSeaGreen1} ld zh, xh & \cellcolor{DarkSeaGreen1} ld zh, yl \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} srl zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sll zh & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} orw y, z & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} xchw z, (y) & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} rot zh, \#i & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sra zh & \cellcolor{DarkSeaGreen1} da zh \\
+\hline
+\hline
+ &x8 & x9 & xa & xb & xc & xd & xe & xf \\
+\hline\hline
+0x & \cellcolor{DarkSeaGreen1} sbc zh, mm & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} sbc zh, (n, sp) & \cellcolor{DarkSeaGreen1} sbc zh, (nn, z) & \cellcolor{DarkSeaGreen1} sbc zh, xh & \cellcolor{DarkSeaGreen1} sbc zh, zl & \cellcolor{DarkSeaGreen1} sbc zh, yl & \cellcolor{DarkSeaGreen1} sbc zh, yh \\
+\hline
+1x & \cellcolor{DarkSeaGreen1} adc zh, mm & \cellcolor{DarkSeaGreen1} adc zh, \#i & \cellcolor{DarkSeaGreen1} adc zh, (n, sp) & \cellcolor{DarkSeaGreen1} adc zh, (nn, z) & \cellcolor{DarkSeaGreen1} adc zh, xh & \cellcolor{DarkSeaGreen1} adc zh, zl & \cellcolor{DarkSeaGreen1} and zh, yl & \cellcolor{DarkSeaGreen1} adc zh, yh \\
+\hline
+2x & \cellcolor{DarkSeaGreen1} or zh, mm & \cellcolor{DarkSeaGreen1} or zh, \#i & \cellcolor{DarkSeaGreen1} or zh, (n, sp) & \cellcolor{DarkSeaGreen1} or zh, (nn, z) & \cellcolor{DarkSeaGreen1} or zh, xh & \cellcolor{DarkSeaGreen1} or zh, zl & \cellcolor{DarkSeaGreen1} or zh, yl & \cellcolor{DarkSeaGreen1} or zh, yh \\
+\hline
+3x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} addw y, z & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} adcw y, z \\
+\hline
+4x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+5x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rrc zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} rlc zh & \cellcolor{white}  \\
+\hline
+6x & \cellcolor{DarkSeaGreen1} thrd zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} pop zh & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+7x & \cellcolor{DarkSeaGreen1} xor zh, mm & \cellcolor{DarkSeaGreen1} and zh, \#i & \cellcolor{DarkSeaGreen1} xor zh, (n, sp) & \cellcolor{DarkSeaGreen1} xor zh, (nn, z) & \cellcolor{DarkSeaGreen1} and zh, xh & \cellcolor{DarkSeaGreen1} xor zh, zl & \cellcolor{DarkSeaGreen1} xor zh, yl & \cellcolor{DarkSeaGreen1} xor zh, yh \\
+\hline
+8x & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} sex y, zh & \cellcolor{Bisque1} zex y, zh \\
+\hline
+9x & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} msk (y), zh, \#i & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+ax & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+bx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+cx & \cellcolor{DarkSeaGreen1} ld zh, zl & \cellcolor{DarkSeaGreen1} ld zh, yh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld mm, zh & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld (n, sp), zh & \cellcolor{DarkSeaGreen1} ld (y), zh & \cellcolor{DarkSeaGreen1} bool zh \\
+\hline
+dx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} clr zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} tst zh & \cellcolor{white}  \\
+\hline
+ex & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} ld zh, \#i & \cellcolor{white}  & \cellcolor{DarkSeaGreen1} cax (y), zl, zh & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  \\
+\hline
+fx & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{white}  & \cellcolor{Bisque1} xorw y, z 
+\end{tabular}
+
+Green: f8 and f8l. Orange: f8 only.
+\end{adjustbox}
