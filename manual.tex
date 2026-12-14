@@ -1693,6 +1693,18 @@ An atomic bit-swap instruction \texttt{xchb} would not be used often enough to j
 
 Unless otherwise noted, the value of I/O registers on reset is unspecified.
 
+\section{System information}\label{periph:info}
+
+The system information register is located at address \texttt{0x0000} and read-only. Reserved bits read as zero.
+
+\vspace{3mm}
+\begin{bytefield}[bitwidth=0.06\linewidth]{8}
+	\bitheader{0,1,2,7,8,9,15} \\
+	\bitbox{1}{f8l} & \bitbox{1}{f8} & \bitbox{6}{reserved} & \bitbox{1}{bp} & \bitbox{7}{reserved}
+\end{bytefield}
+
+Bit 0 of the register indictes support for the f8l instruction set, bit 1 indicates support for the f8 instruction set. Bits 2 to 7 are reserved for future instruction ste extensions. Bit 8 indicates support for a basic set of peripherals of the types documented in this chaper: one watchdog (configuration register at \texttt{0x0020}), an interrupt controller (enable register at \texttt{0x0010}), one timer (configuration register at \texttt{0x0018}). Bits 9 to 15 are reserved.
+
 \section{Watchdog and Reset}\label{periph:watchdog}
 
 The watchdog has an 8-bit configuration register and a 16-bit counter register.
@@ -1742,6 +1754,34 @@ The timer increments the 16-bit counter register. When incrementing from 0xffff,
 \section{GPIO}
 
 The GPIO has (up to 16-bit) data direction, output data, input data, pull-up registers.
+
+\section{I/O Register Map}
+
+\begin{tabular}{llll}
+Address & width & access & name \\
+\hline
+\texttt{0x0000} & 16 & r & SYSINFO \\
+\texttt{0x0010} & 16 & rw & IRQCTRL\_ENABLE \\
+\texttt{0x0012} & 16 & rw & IRQCTRL\_ACTIVE \\
+\texttt{0x0018} & 8  & rw & TIMER0\_CONFIG \\
+\texttt{0x001a} & 16 & rw & TIMER0\_COUNTER \\
+\texttt{0x001c} & 16 & rw & TIMER0\_RELOAD \\
+\texttt{0x001d} & 16 & rw & TIMER0\_COMPARE \\
+\texttt{0x0020} & 8  & rw & WATCHDOG\_CONFIG \\
+\texttt{0x0022} & 16 & rw & WATCHDOG\_COUNTER \\
+\texttt{0x0028} &    & rw & GPIO0\_DDR \\
+\texttt{0x002a} &    & rw & GPIO0\_ODR \\
+\texttt{0x002c} &    & rw & GPIO0\_IDR \\
+\texttt{0x002d} &    & rw & GPIO0\_PR \\
+\texttt{0x0030} &    & rw & GPIO1\_DDR \\
+\texttt{0x0032} &    & rw & GPIO1\_ODR \\
+\texttt{0x0034} &    & rw & GPIO1\_IDR \\
+\texttt{0x0036} &    & rw & GPIO1\_PR \\
+\texttt{0x0038} &    & rw & GPIO2\_DDR \\
+\texttt{0x003a} &    & rw & GPIO2\_ODR \\
+\texttt{0x003c} &    & rw & GPIO2\_IDR \\
+\texttt{0x003d} &    & rw & GPIO2\_PR \\
+\end{tabular}
 
 \end{document}
 
